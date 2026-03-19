@@ -11,7 +11,7 @@ import 'features/auth/auth_screen.dart';
 ///   1. SwageVault.init()  — storage is ready
 ///   2. SwageDI setup      — register singleton services
 ///   3. Run app
-Future<void> main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // 1. Boot vault (SharedPreferences + SecureStorage)
