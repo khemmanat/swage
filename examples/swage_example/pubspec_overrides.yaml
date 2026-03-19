@@ -1,0 +1,10 @@
+dependency_overrides:
+  swage_core:
+    path: ../../packages/swage_core
+  swage_network:
+    path: ../../packages/swage_network
+  swage_form:
+    path: ../../packages/swage_form
+  swage_vault:
+    path: ../../packages/swage_vault
+

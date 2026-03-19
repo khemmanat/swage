@@ -1,0 +1,40 @@
+name: Swage CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test — ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package: [swage_core, swage_network, swage_form, swage_vault]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.0'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: packages/${{ matrix.package }}
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: packages/${{ matrix.package }}
+        run: flutter analyze --fatal-infos
+
+      - name: Run tests
+        working-directory: packages/${{ matrix.package }}
+        run: flutter test --coverage
+
+      - name: Check pub score
+        working-directory: packages/${{ matrix.package }}
+        run: dart pub publish --dry-run

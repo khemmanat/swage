@@ -1,0 +1,21 @@
+name: swage_example
+description: Full example app demonstrating swage_core, swage_network, swage_form, and swage_vault.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  swage_core:
+    path: ../../packages/swage_core
+  swage_network:
+    path: ../../packages/swage_network
+  swage_form:
+    path: ../../packages/swage_form
+  swage_vault:
+    path: ../../packages/swage_vault
+  flutter_riverpod: ^2.5.0

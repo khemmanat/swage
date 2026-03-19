@@ -1,0 +1,4 @@
+# melos_managed_dependency_overrides: swage_core
+dependency_overrides:
+  swage_core:
+    path: ../swage_core

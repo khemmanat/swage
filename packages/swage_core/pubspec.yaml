@@ -1,0 +1,23 @@
+name: swage_core
+description: Foundation layer for the Swage Flutter meta-framework. Result types, dependency injection, error boundaries, and structured logging.
+version: 0.1.0
+homepage: https://swage.dev
+repository: https://github.com/khemmanat/swage
+issue_tracker: https://github.com/khemmanat/swage/issues
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get_it: ^7.6.0
+  equatable: ^2.0.5
+  meta: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  mocktail: ^1.0.0

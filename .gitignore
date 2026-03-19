@@ -1,0 +1,33 @@
+# Flutter/Dart generated files (all workspace packages/examples)
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub/
+**/build/
+**/coverage/
+**/generated_plugin_registrant.dart
+
+# Codegen outputs
+*.g.dart
+*.freezed.dart
+
+# Pub
+pubspec.lock
+!examples/**/pubspec.lock
+.pub-cache/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+lcov.info
+
+# Melos
+.melos_tool/

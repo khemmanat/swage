@@ -1,0 +1,49 @@
+name: swage
+repository: https://github.com/khemmanat/swage
+
+packages:
+  - packages/**
+  - examples/**
+
+command:
+  version:
+    # Link package changelogs to GitHub releases
+    workspaceChangelog: true
+
+scripts:
+  # Run all tests across every package
+  test:
+    run: flutter test --coverage
+    exec:
+      concurrency: 1
+    packageFilters:
+      dirExists: test
+    description: Run tests in all packages
+
+  # Analyze all packages
+  analyze:
+    run: flutter analyze --fatal-infos
+    exec:
+      concurrency: 4
+    description: Analyze all packages
+
+  # Format all Dart files
+  format:
+    run: dart format . --set-exit-if-changed
+    exec:
+      concurrency: 4
+    description: Check formatting in all packages
+
+  # Dry-run publish check for all packages
+  pub-check:
+    run: dart pub publish --dry-run
+    exec:
+      concurrency: 1
+    description: Verify all packages are publishable
+
+  # Get dependencies in all packages
+  get:
+    run: flutter pub get
+    exec:
+      concurrency: 4
+    description: Get dependencies for all packages
